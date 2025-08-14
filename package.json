@@ -1,0 +1,16 @@
+{
+  "name": "chat-by-link",
+  "version": "1.0.0",
+  "description": "Простой чат по ссылке (Express + Socket.IO) для Render",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "nanoid": "^5.0.7",
+    "socket.io": "^4.7.5"
+  }
+}

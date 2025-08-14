@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"/>
+  <title>Чат по ссылке</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="preconnect" href="https://cdn.socket.io" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">💬 Чат по ссылке</div>
+      <div class="room-tools">
+        <button id="createRoomBtn" class="btn">Создать новую комнату</button>
+        <input id="inviteLink" class="invite" type="text" readonly placeholder="Ссылка для приглашения" />
+        <button id="copyLinkBtn" class="btn">Копировать</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="left">
+        <div class="card">
+          <h3>Вход</h3>
+          <div class="grid">
+            <label>Комната (room):</label>
+            <input id="roomInput" type="text" placeholder="auto или введите ID" />
+            <label>Имя:</label>
+            <input id="nameInput" type="text" placeholder="Ваш ник" />
+            <label>Пароль:</label>
+            <input id="passInput" type="password" placeholder="Пароль для этого ника" />
+            <button id="joinBtn" class="btn primary">Войти</button>
+            <div id="joinStatus" class="status"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Онлайн</h3>
+          <ul id="users" class="users"></ul>
+        </div>
+      </section>
+
+      <section class="right">
+        <div class="card chat">
+          <div id="messages" class="messages"></div>
+          <div id="typing" class="typing"></div>
+          <div class="send">
+            <input id="messageInput" type="text" placeholder="Напишите сообщение..." disabled />
+            <button id="sendBtn" class="btn primary" disabled>Отправить</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Socket.IO -->
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" integrity="sha384-5bkxqSGlKkqJMoJf3QpI+2xv1x6M5f5cSK9F1Vw0d2k2dL1uT9V5u6zVzw6At5mS" crossorigin="anonymous"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
